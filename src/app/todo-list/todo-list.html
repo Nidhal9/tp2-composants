@@ -1,0 +1,19 @@
+<div class="todo">
+  <h2>Ma Todo List</h2>
+  <p>{{ tachesRestantes }} tâche(s) restante(s)</p>
+
+  <div class="ajout">
+    <input [(ngModel)]="nouvelleTache"
+           (keyup.enter)="ajouterTache()"
+           placeholder="Nouvelle tâche...">
+    <button (click)="ajouterTache()">Ajouter</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let tache of taches"
+        [class.terminee]="tache.terminee">
+      <span (click)="toggleTache(tache)">{{ tache.titre }}</span>
+      <button (click)="supprimerTache(tache.id)">X</button>
+    </li>
+  </ul>
+</div>

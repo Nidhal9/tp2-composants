@@ -1,0 +1,10 @@
+<div class="compteur">
+  <h3>Compteur</h3>
+  <div class="controles">
+    <button (click)="decrementer()" [disabled]="valeur <= minimum">-</button>
+    <span class="valeur">{{ valeur }}</span>
+    <button (click)="incrementer()" [disabled]="valeur >= maximum">+</button>
+  </div>
+  <button (click)="reinitialiser()">Réinitialiser</button>
+  <p>Min: {{ minimum }} | Max: {{ maximum }}</p>
+</div>
